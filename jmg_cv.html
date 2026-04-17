@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--blue:#0D1E4F;--blue-m:#1A3A7A;--blue-l:#3B82F6;--ink:#07091A;--navy:#07112E;--bg:#F2F5FA;--white:#fff;--mid:#4A5578;--soft:#8896B3;--bd:rgba(0,0,0,.08);--r:12px;--sh:0 2px 16px rgba(0,0,0,.07);--sh-md:0 8px 32px rgba(0,0,0,.1)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-weight:300;overflow-x:hidden;line-height:1.65}
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--blue-l));z-index:999;width:0;transition:width .08s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes bob{0%,100%{opacity:.3;transform:rotate(45deg)}50%{opacity:.9;transform:rotate(45deg) translateY(4px)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:.9rem 2.5rem;display:flex;justify-content:space-between;align-items:center;transition:all .35s;gap:1rem}
+nav.solid{background:rgba(242,245,250,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.nav-logo{font-size:10px;font-weight:600;letter-spacing:.01em;white-space:nowrap;flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(90deg,#fff 0%,#BAE6FD 60%,#93C5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+nav.solid .nav-logo{background:linear-gradient(90deg,var(--blue) 0%,var(--blue-m) 50%,var(--blue-l) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-r{display:flex;align-items:center;gap:.9rem;flex-shrink:0}
+.nav-link{font-size:9.5px;font-weight:500;text-transform:uppercase;letter-spacing:.11em;color:rgba(255,255,255,.6);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;padding:2px 0;position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--blue-l),#93C5FD);transition:width .25s}
+.nav-link:hover{color:rgba(255,255,255,.9)}
+.nav-link.on{color:#fff}.nav-link.on::after{width:100%}
+nav.solid .nav-link{background:linear-gradient(90deg,var(--blue),var(--blue-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+nav.solid .nav-link:hover,nav.solid .nav-link.on{opacity:.7}
+.nav-cta{padding:8px 18px;background:var(--blue);color:#fff;border:none;border-radius:6px;font-size:10.5px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .2s,transform .18s;letter-spacing:.04em}
+.nav-cta:hover{opacity:.8;transform:translateY(-1px)}
+.lang-sw{display:flex;border:1px solid var(--bd);border-radius:5px;overflow:hidden}
+.lg-btn{padding:4px 9px;font-size:9.5px;font-weight:500;cursor:pointer;background:none;border:none;color:var(--soft);font-family:'Inter',sans-serif;transition:all .15s}
+.lg-btn.on{background:var(--blue);color:#fff}
+
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative}
+.wrap{max-width:1080px;margin:0 auto;padding:6rem 2.5rem;width:100%}
+.eyebrow{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--blue);margin-bottom:.6rem;display:block}
+.title{font-size:clamp(2rem,3.2vw,3rem);font-weight:200;letter-spacing:-.04em;color:var(--ink);line-height:1.05;margin-bottom:.7rem}
+.caption{font-size:13.5px;color:var(--mid);max-width:440px;font-weight:300;line-height:1.75}
+.card{background:var(--white);border:1px solid var(--bd);border-radius:var(--r);transition:box-shadow .22s,transform .22s}
+.card:hover{box-shadow:var(--sh-md);transform:translateY(-2px)}
+.fade{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
+.fade.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}.d4{transition-delay:.28s}
+
+#home{background:linear-gradient(135deg,#1A40C8 0%,#1D4ED8 22%,#2563EB 45%,#4F46E5 72%,#7C3AED 100%);min-height:100vh;overflow:hidden}
+.hero-grid{max-width:1080px;margin:0 auto;padding:0 2.5rem;width:100%;display:grid;grid-template-columns:1fr 380px;align-items:center;gap:4rem;min-height:100vh}
+.h-t{font-size:clamp(3rem,5.8vw,6.2rem);font-weight:200;letter-spacing:-.055em;line-height:.9;color:#fff;margin-bottom:1.5rem}
+.h-t em{font-style:normal;background:linear-gradient(110deg,#fff 0%,#BAE6FD 55%,#93C5FD 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h-sub{font-size:clamp(.85rem,1.3vw,.95rem);color:rgba(255,255,255,.62);line-height:1.82;max-width:380px;margin-bottom:2.5rem;font-weight:300}
+.h-cta{display:inline-flex;align-items:center;gap:.6rem;padding:14px 30px;background:#fff;color:var(--blue);border:none;border-radius:7px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .2s,box-shadow .2s,opacity .18s;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.h-cta:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.24);opacity:.93}
+.h-kpis{display:flex;gap:0;border:1px solid rgba(255,255,255,.14);border-radius:var(--r);overflow:hidden;margin-top:3.5rem;background:rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.hk{flex:1;padding:1.1rem .8rem;text-align:center;border-right:1px solid rgba(255,255,255,.1);cursor:default;transition:background .18s}
+.hk:last-child{border-right:none}
+.hk:hover{background:rgba(255,255,255,.07)}
+.hkv{font-size:1.5rem;font-weight:200;color:#fff;letter-spacing:-.04em;line-height:1;display:block}
+.hkl{font-size:7.5px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-top:4px;display:block}
+.hero-photo{display:flex;align-items:center;justify-content:center}
+.photo-frame{position:relative;width:300px;height:360px}
+.photo-box{width:100%;height:100%;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.photo-box img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.photo-chip{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 18px;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:99px;font-size:9.5px;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.07em}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;opacity:.2}
+.sc-line{width:1px;height:22px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.7),transparent)}
+.sc-v{width:6px;height:6px;border-right:1.5px solid rgba(255,255,255,.6);border-bottom:1.5px solid rgba(255,255,255,.6);transform:rotate(45deg);animation:bob 2.5s ease-in-out infinite}
+
+#results{background:var(--navy)}
+#results .eyebrow{color:rgba(59,130,246,.75)}
+#results .title{color:#fff}
+.deals-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border-radius:var(--r);overflow:hidden;margin-top:2.5rem}
+.deal{padding:2rem 1.6rem;background:rgba(255,255,255,.03);position:relative;transition:background .2s}
+.deal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue-m),var(--blue-l));transform:scaleX(0);transform-origin:left;transition:transform .28s}
+.deal:hover{background:rgba(255,255,255,.06)}
+.deal:hover::before{transform:scaleX(1)}
+.deal-logo{position:absolute;top:1rem;right:1rem;height:28px;max-width:72px;object-fit:contain;opacity:.88;transition:opacity .2s}
+.deal:hover .deal-logo{opacity:1}
+.deal:first-child .deal-logo{height:42px;max-width:100px;top:.85rem}
+.deal-logo-cls{position:absolute;top:.8rem;right:.8rem;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:8px;padding:5px 8px;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:32px}
+.deal-logo-cls img{height:22px;max-width:66px;object-fit:contain;display:block}
+.deal-logo-cls-txt{font-size:13px;font-weight:700;color:rgba(255,255,255,.88);letter-spacing:.08em}
+.deal-from{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:rgba(59,130,246,.6);margin-bottom:.55rem}
+.deal-client{font-size:14.5px;color:rgba(255,255,255,.78);margin-bottom:.5rem;font-weight:500;letter-spacing:-.01em}
+.deal-amount{font-size:clamp(2rem,3.2vw,3rem);font-weight:200;color:#fff;letter-spacing:-.055em;line-height:1;margin-bottom:.35rem}
+.deal-badge{display:inline-block;margin-top:.6rem;padding:2px 9px;border-radius:3px;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:rgba(13,30,79,.4);color:rgba(59,130,246,.8);border:1px solid rgba(26,58,122,.5)}
+.deal-toggle{font-size:10.5px;color:rgba(59,130,246,.7);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;padding:0;margin-top:.7rem;display:block;letter-spacing:.02em;transition:color .15s}
+.deal-toggle:hover{color:var(--blue-l)}
+.deal-detail{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.deal-detail.open{max-height:260px}
+.deal-detail-inner{margin-top:.65rem;padding-top:.65rem;border-top:1px solid rgba(255,255,255,.07)}
+.deal-detail-pt{font-size:11px;color:rgba(255,255,255,.4);line-height:1.72;padding-left:.9rem;position:relative;margin-bottom:2px}
+.deal-detail-pt::before{content:'–';position:absolute;left:0;top:0;color:rgba(255,255,255,.28);font-size:10px}
+
+#exp{background:var(--white)}
+.xp-list{display:flex;flex-direction:column;gap:.9rem;margin-top:2.5rem}
+.xp-card{padding:1.75rem 2rem;display:grid;grid-template-columns:130px 1fr;gap:1.75rem;align-items:start}
+.xp-logo-col{display:flex;flex-direction:column;align-items:center;gap:.55rem;padding-top:.15rem}
+.xp-logos-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;justify-content:center}
+.xp-logo-img{height:20px;width:auto;max-width:90px;object-fit:contain;opacity:.7;transition:opacity .2s}
+.xp-card:hover .xp-logo-img{opacity:1}
+.xp-logo-sep{font-size:10px;color:var(--soft);opacity:.4}
+.xp-period{font-size:8.5px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--soft);text-align:center;line-height:1.4}
+.xp-role{font-size:15.5px;font-weight:500;color:var(--ink);margin-bottom:.2rem;letter-spacing:-.01em}
+.xp-co{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--blue-m);margin-bottom:.7rem}
+.xp-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.65rem}
+.tag{display:inline-flex;padding:3px 10px;border-radius:4px;font-size:9.5px;font-weight:500;background:rgba(13,30,79,.07);color:var(--blue);border:1px solid rgba(13,30,79,.12);letter-spacing:.04em}
+.xp-pts{display:none;flex-direction:column;gap:.35rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--bd)}
+.xp-pts.show{display:flex}
+.xp-pt{font-size:13px;color:var(--mid);padding-left:.9rem;position:relative;line-height:1.65}
+.xp-pt::before{content:'–';position:absolute;left:0;top:0;color:var(--soft);font-size:11px}
+.xp-toggle{font-size:11px;color:var(--blue-m);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:500;padding:0;margin-top:.5rem;transition:opacity .15s;letter-spacing:.02em}
+.xp-toggle:hover{opacity:.6}
+
+#edu{background:var(--bg)}
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.5rem}
+.edu-c{padding:1.9rem}
+.edu-logo-area{height:40px;display:flex;align-items:center;margin-bottom:1.1rem}
+.edu-logo-area img{max-height:26px;max-width:150px;object-fit:contain;opacity:.75;transition:opacity .2s}
+.edu-c:hover .edu-logo-area img{opacity:1}
+.edu-logo-txt{font-size:13px;font-weight:600;color:var(--mid)}
+.edu-school{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--soft);margin-bottom:.28rem}
+.edu-degree{font-size:13px;font-weight:500;color:var(--ink);line-height:1.4;margin-bottom:.22rem}
+.edu-years{font-size:10px;color:var(--soft);margin-bottom:.7rem}
+.edu-pts{display:flex;flex-direction:column;gap:.22rem}
+.edu-pt{font-size:12px;color:var(--mid);padding-left:.9rem;position:relative;line-height:1.6}
+.edu-pt::before{content:'–';position:absolute;left:0;top:0;color:var(--soft);font-size:11px}
+
+#profil{background:var(--white)}
+.profil-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;align-items:start}
+.val-box{border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.vi{border-bottom:1px solid var(--bd)}.vi:last-child{border-bottom:none}
+.vb{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.35rem;background:none;border:none;color:var(--ink);font-family:'Inter',sans-serif;font-size:13.5px;font-weight:400;cursor:pointer;text-align:left;gap:.75rem;transition:background .18s}
+.vb:hover{background:#F5F7FA}.vb.on{background:#EEF4FF}
+.vn{font-size:9px;font-weight:600;color:var(--blue);margin-right:10px;letter-spacing:.07em;text-transform:uppercase;flex-shrink:0}
+.varr{font-size:9px;color:var(--soft);transition:transform .26s;flex-shrink:0}
+.vb.on .varr{transform:rotate(180deg);color:var(--blue-m)}
+.vbody{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1);font-size:13px;color:var(--mid);line-height:1.82;padding:0 1.35rem;font-weight:300}
+.vbody.on{max-height:160px;padding-bottom:1rem}
+.recs{display:flex;flex-direction:column;gap:.85rem}
+.rec-c{padding:1.5rem}
+.rec-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;margin-bottom:.75rem}
+.rec-q{font-size:12.5px;color:var(--mid);line-height:1.88;font-style:italic;padding-left:.85rem;border-left:2px solid rgba(13,30,79,.15);margin-bottom:1rem;font-weight:300}
+.rec-nm{font-size:12px;font-weight:500;color:var(--ink)}
+.rec-rl{font-size:10px;color:var(--soft);margin-top:2px}
+
+#passions{min-height:auto;display:block;padding:4rem 0;background:linear-gradient(to bottom,var(--navy),#0B1835);overflow:hidden;position:relative}
+.pass-head{max-width:1080px;margin:0 auto;padding:0 2.5rem 2.5rem}
+.pass-head .eyebrow{color:rgba(59,130,246,.65)}
+.pass-head .title{color:#fff;margin-bottom:0}
+.pass-outer{overflow:hidden}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pass-track{display:flex;gap:0;will-change:transform;animation:scroll-left 32s linear infinite}
+.pass-card{flex-shrink:0;width:255px;height:310px;border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.08);margin-right:1.5rem;cursor:default;transition:filter .32s ease;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pass-card:hover{filter:brightness(1.1)}
+.pass-card img{width:100%;height:100%;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;image-rendering:-webkit-optimize-contrast}
+.pass-card-lbl{position:absolute;bottom:0;left:0;right:0;padding:.85rem 1rem;background:linear-gradient(to top,rgba(0,0,0,.72),transparent);font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.8)}
+
+#contact{background:var(--bg);justify-content:center}
+.ct-wrap{max-width:1080px;margin:0 auto;padding:5.5rem 2.5rem;width:100%}
+.ct-eyebrow{font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.22em;color:var(--blue);margin-bottom:1.4rem;display:block}
+.ct-h{font-size:clamp(3rem,8vw,8rem);font-weight:200;letter-spacing:-.055em;line-height:.9;color:var(--ink);margin-bottom:1rem}
+.ct-h em{font-style:normal;background:linear-gradient(120deg,var(--blue) 0%,var(--blue-m) 45%,var(--blue-l) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ct-sub{font-size:14px;color:var(--mid);font-weight:300;margin-bottom:3rem;max-width:400px;line-height:1.72}
+.ct-links{display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.ct-lk{display:inline-flex;align-items:center;gap:.5rem;padding:11px 22px;background:var(--white);border:1px solid var(--bd);border-radius:7px;font-size:12.5px;color:var(--mid);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;font-weight:400;text-decoration:none;box-shadow:var(--sh)}
+.ct-lk:hover{border-color:var(--blue-m);color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 28px rgba(13,30,79,.12)}
+.ct-av{display:inline-flex;align-items:center;gap:.5rem;font-size:11px;color:var(--soft)}
+.dg{width:7px;height:7px;border-radius:50%;background:#10B981;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+footer{border-top:1px solid var(--bd);padding:1.25rem 2.5rem;display:flex;justify-content:space-between;align-items:center;background:var(--blue);flex-wrap:wrap;gap:.5rem}
+.ft-left{font-size:10.5px;font-weight:500;color:rgba(255,255,255,.8)}
+.ft-right{font-size:9.5px;color:rgba(255,255,255,.38);font-weight:300;text-align:right}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;padding-top:5rem;padding-bottom:3rem;min-height:auto;gap:2rem}
+  .hero-photo{display:flex;justify-content:center;align-items:center}
+  .photo-frame{width:180px;height:220px}
+  .scroll-hint{display:none}
+  .profil-grid,.edu-grid{grid-template-columns:1fr}
+  .deals-grid{grid-template-columns:1fr 1fr}
+  .pass-card{width:210px;height:265px}
+  #passions{padding:3rem 0}
+}
+@media(max-width:860px){
+  nav{padding:.8rem 1.25rem}.nav-link{display:none}
+  .nav-logo{font-size:8.5px;max-width:180px}
+  .wrap,.ct-wrap{padding:4rem 1.25rem}
+  .hero-grid{padding-left:1.25rem;padding-right:1.25rem}
+  .xp-card{grid-template-columns:1fr;gap:.75rem}
+  .xp-logo-col{flex-direction:row;align-items:center;gap:.75rem;justify-content:flex-start}
+  .xp-period{text-align:left}
+  .pass-head{padding-left:1.25rem;padding-right:1.25rem}
+}
+@media(max-width:540px){
+  .deals-grid{grid-template-columns:1fr}
+  .pass-card{width:180px;height:230px}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav id="nav">
+  <span class="nav-logo">Sales Representative IT — SaaS, Data/IA, Cybersécurité</span>
+  <div class="nav-r">
+    <button class="nav-link" onclick="goTo('results')" data-sec="results" id="nl-0"></button>
+    <button class="nav-link" onclick="goTo('exp')" data-sec="exp" id="nl-1"></button>
+    <button class="nav-link" onclick="goTo('edu')" data-sec="edu" id="nl-2"></button>
+    <button class="nav-link" onclick="goTo('profil')" data-sec="profil" id="nl-3"></button>
+    <button class="nav-cta" id="nl-cta" onclick="goTo('contact')"></button>
+    <div class="lang-sw">
+      <button class="lg-btn on" id="lb-fr" onclick="setLang('fr')">FR</button>
+      <button class="lg-btn" id="lb-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <h1 class="h-t" id="hero-title"></h1>
+      <p class="h-sub" id="hero-sub"></p>
+      <button class="h-cta" id="hero-cta" onclick="goTo('results')"></button>
+      <div class="h-kpis">
+        <div class="hk"><span class="hkv" data-target="400" data-suffix="K€">400K€</span><span class="hkl" id="hkl-0"></span></div>
+        <div class="hk"><span class="hkv">Top 50</span><span class="hkl" id="hkl-1"></span></div>
+        <div class="hk"><span class="hkv">5 ans</span><span class="hkl" id="hkl-2"></span></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="photo-frame">
+        <div class="photo-box" id="photo-box">
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQHwNjAa2QAFxQ/profile-displayphoto-scale_400_400/B4DZ2bICFLJYAg-/0/1776424071630?e=1778112000&v=beta&t=a40gtbRYE-uTQg3kuc7ClE8cmdnDzv8sLARGhPD1QDs" alt="Jean-Marie Guillet" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem\'><div style=\'width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:200;color:rgba(255,255,255,.6)\'>JG</div><span style=\'font-size:10px;color:rgba(255,255,255,.35);font-family:Inter,sans-serif\'>Jean-Marie Guillet</span></div>'">
+        </div>
+        <div class="photo-chip">Sales Representative IT</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="sc-line"></div><div class="sc-v"></div></div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="fade"><span class="eyebrow" id="res-ey"></span><h2 class="title" id="res-h"></h2></div>
+    <div class="deals-grid fade d1" id="deals-grid"></div>
+  </div>
+</section>
+
+<section id="exp">
+  <div class="wrap">
+    <div class="fade"><span class="eyebrow" id="exp-ey"></span><h2 class="title" id="exp-h"></h2><p class="caption" id="exp-su"></p></div>
+    <div class="xp-list" id="xp-list"></div>
+  </div>
+</section>
+
+<section id="edu">
+  <div class="wrap">
+    <div class="fade"><span class="eyebrow" id="edu-ey"></span><h2 class="title" id="edu-h"></h2></div>
+    <div class="edu-grid" id="edu-grid"></div>
+  </div>
+</section>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="fade"><span class="eyebrow" id="prof-ey"></span><h2 class="title" id="prof-h"></h2></div>
+    <div class="profil-grid">
+      <div class="fade d1" id="expertise-box"></div>
+      <div class="recs fade d2" id="recs-container"></div>
+    </div>
+  </div>
+</section>
+
+<section id="passions">
+  <div class="pass-head fade">
+    <span class="eyebrow" id="pass-ey"></span>
+    <h2 class="title" id="pass-h"></h2>
+  </div>
+  <div class="pass-outer">
+    <div class="pass-track" id="pass-track"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="ct-wrap">
+    <div class="fade"><span class="ct-eyebrow" id="ct-ey"></span><h2 class="ct-h" id="ct-h"></h2><p class="ct-sub" id="ct-sub"></p></div>
+    <div class="ct-links fade d1">
+      <a class="ct-lk" href="tel:+33679510009"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.27 12 19.79 19.79 0 011.2 3.4 2 2 0 013.18 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>+33 6 79 51 00 09</a>
+      <a class="ct-lk" href="mailto:jmguillet13@gmail.com"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>jmguillet13@gmail.com</a>
+      <a class="ct-lk" onclick="window.open('https://www.linkedin.com/in/jeanmarieguillet/?skipRedirect=true','_blank')"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>LinkedIn ↗</a>
+    </div>
+    <div class="ct-av fade d2"><div class="dg"></div><span id="ct-av"></span></div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft-left">Jean-Marie Guillet</span>
+  <span class="ft-right" id="ft-right"></span>
+</footer>
+
+<script>
+function goTo(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth'})}
+
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,tot=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(tot>0?s/tot*100:0)+'%';
+  document.getElementById('nav').classList.toggle('solid',s>60);
+  const secs=['results','exp','edu','profil','passions','contact'];
+  let cur='';
+  secs.forEach(id=>{const el=document.getElementById(id);if(!el)return;if(el.getBoundingClientRect().top<window.innerHeight*0.5)cur=id});
+  document.querySelectorAll('.nav-link[data-sec]').forEach(l=>l.classList.toggle('on',l.dataset.sec===cur));
+},{passive:true});
+
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}})},{threshold:.07,rootMargin:'0px 0px -30px 0px'});
+
+function animCount(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  const target=parseInt(el.dataset.target),suf=el.dataset.suffix||'';
+  let c=0;const inc=target/55;
+  const tick=()=>{c=Math.min(c+inc,target);el.textContent=Math.round(c)+suf;if(c<target)requestAnimationFrame(tick)};tick();
+}
+new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.querySelectorAll('[data-target]').forEach(animCount)})},{threshold:.4}).observe(document.getElementById('home'));
+
+function togDeal(btn){
+  const det=btn.nextElementSibling;
+  const isOpen=det.classList.contains('open');
+  det.classList.toggle('open',!isOpen);
+  btn.textContent=isOpen?btn.dataset.open:btn.dataset.close;
+}
+function togV(btn){
+  const b=btn.nextElementSibling,open=b.classList.contains('on');
+  document.querySelectorAll('.vbody.on').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.vb.on').forEach(x=>x.classList.remove('on'));
+  if(!open){b.classList.add('on');btn.classList.add('on')}
+}
+function togXp(btn){
+  const pts=btn.nextElementSibling,open=pts.classList.contains('show');
+  pts.classList.toggle('show',!open);
+  btn.textContent=open?btn.dataset.open:btn.dataset.close;
+}
+
+const LOGO_XP=[
+  `<img class="xp-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Veeam_Logo_Bounce_Oct23.png" alt="Veeam" onerror="this.style.display='none'">`,
+  `<img class="xp-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/5/53/Veeam_Logo_Bounce_Oct23.png" alt="Veeam" onerror="this.style.display='none'">`,
+  `<img class="xp-logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sopra_Steria_logo.svg/langfr-3840px-Sopra_Steria_logo.svg.png" alt="Sopra Steria" onerror="this.style.display='none'"><span class="xp-logo-sep">/</span><img class="xp-logo-img" src="https://upload.wikimedia.org/wikipedia/fr/thumb/7/79/Atos_logo.svg/langfr-3840px-Atos_logo.svg.png" alt="Atos" onerror="this.style.display='none'">`
+];
+const LOGO_EDU=[
+  `<img src="https://upload.wikimedia.org/wikipedia/commons/f/f6/1-Logo_TBS_Education_-_LIGNE_-_CMJN_2020.png" alt="TBS" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="edu-logo-txt" style="display:none">TBS</span>`,
+  `<img src="https://upload.wikimedia.org/wikipedia/fr/thumb/7/79/Atos_logo.svg/langfr-3840px-Atos_logo.svg.png" alt="Atos" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="edu-logo-txt" style="display:none">Atos</span>`,
+  `<img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Logo_euridis_business_school.jpg" alt="Euridis" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="edu-logo-txt" style="display:none">Euridis</span>`
+];
+
+const PASS_CARDS=[
+  {src:'https://upload.wikimedia.org/wikipedia/fr/f/ff/Logo_Paris_Saint-Germain_2024.svg',bg:'#001B45',fit:'contain',pad:'2rem'},
+  {src:'https://upload.wikimedia.org/wikipedia/commons/9/97/L%27%C3%89tranger_-_Albert_Camus.jpg',bg:'#1a1008',fit:'cover',pad:'0'},
+  {src:'https://m.media-amazon.com/images/I/71ArpFVAVDL._SY522_.jpg',bg:'#0a0a14',fit:'cover',pad:'0'},
+  {src:'https://upload.wikimedia.org/wikipedia/commons/a/a7/Coquelin_ain%C3%A9.jpg',bg:'#111',fit:'cover',pad:'0'},
+  {src:'https://upload.wikimedia.org/wikipedia/commons/0/0d/Roland_Garros_Stadium_in_2007.jpg',bg:'#0a1a0a',fit:'cover',pad:'0'},
+];
+
+const T={
+fr:{
+  navLinks:['Résultats','Parcours','Formation','Profil'],navCta:'Contact',
+  hTitle:'Je transforme<br>des cycles complexes<br><em>en deals signés.</em>',
+  hSub:'5 ans de vente IT. Des résultats concrets en environnement startup / scale-up et grands comptes.',
+  hCta:'Votre futur talent →',hKl:['Plus grand deal','Worldwide Veeam','Vente IT'],
+  resEy:'Top 4 des deals signés',resH:'Des chiffres,<br>pas des promesses.',
+  dealOpen:'+ Voir le détail',dealClose:'– Masquer',
+  deals:[
+    {from:'Veeam',client:'Paprec France',amount:'400K€',badge:'Grand compte',
+     logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/PAPREC_Logotype_V_RGB.svg/langfr-1920px-PAPREC_Logotype_V_RGB.svg.png',
+     detail:["Cycle de vente 7 mois","En charge du cycle complet","Coordination partenaires","Solution SaaS sauvegarde & reprise d'activité","Montant en ARR"]},
+    {from:'Veeam',client:'EDF France',amount:'290K€',badge:'Grand compte',
+     logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/%C3%89lectricit%C3%A9_de_France_logo.svg/langfr-3840px-%C3%89lectricit%C3%A9_de_France_logo.svg.png',
+     detail:["Cycle de vente 10 mois","En charge du cycle complet","Coordination partenaires","Solution SaaS sauvegarde","Montant en ARR"]},
+    {from:'Atos',client:'Airbus',amount:'260K€',badge:'Grand compte',
+     logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Airbus_Logo_2017.svg/langfr-3840px-Airbus_Logo_2017.svg.png',
+     detail:["Cycle de vente 4 mois","Activité en binôme","Renouvellement prestation Service Desk","Marché 4 ans"]},
+    {from:'Atos',client:'CLS Toulouse',amount:'150K€',badge:'Mid-market',clsLogo:true,
+     detail:["Cycle de vente 3 mois","En charge du cycle complet","Coordination partenaires","Solutions Cloud & IA + Maintenance","ARR"]},
+  ],
+  passEy:'Au-delà des deals',passH:"Ce qui m'inspire.",
+  passCards:['Football — PSG','Littérature','Développement personnel','Théâtre','Roland Garros'],
+  expEy:'Parcours',expH:'Un parcours axé performance.',expSu:'De la prospection au closing grand compte — un cycle de vente maîtrisé de bout en bout.',
+  xp:[
+    {period:'Juin 2022 – Août 2024',role:'Account Executive',co:'Veeam Software · Île-de-France',tags:['121% achiev.','Territory Leader','Top 50 Worldwide'],toggle:'+ Voir le détail',close:'– Masquer',pts:['Territory Leader Île-de-France — cycle de vente complet, direct et via partenaires','Cartographie des décideurs, prospection stratégique et closing grands comptes','Sales Expert : formation de 8 collaborateurs Inside Sales France']},
+    {period:'Jan – Juin 2022',role:'Inside Sales',co:'Veeam Software · Bucarest',tags:['140% achiev.','France & Africa FS'],toggle:'+ Voir le détail',close:'– Masquer',pts:["140% d'achievement — France & Africa French Speaker",'Qualification des opportunités : data résilience et continuité']},
+    {period:'Sept 2024 – Présent',role:'Ingénieur commercial · Alternance',co:'Sopra Steria / Atos · Toulouse',tags:['Cloud · Data · Cyber','Grands comptes'],toggle:'+ Voir le détail',close:'– Masquer',pts:["Prospection et pilotage d'opportunités (Airbus, CLS)",'Diagnostics métiers : Infra, IA, Cloud, IoT','3 nouveaux comptes signés dès la première année']},
+  ],
+  eduEy:'Formation',eduH:'Des bases solides,<br>une vision long terme.',
+  edu:[
+    {school:'TBS Education · Toulouse',degree:'Master — Manager du développement international',years:'Sep 2024 – Sep 2026',pts:['Stratégie commerciale internationale','Pilotage de la performance économique','Management de projets complexes']},
+    {school:'Sopra Steria / Atos · Toulouse',degree:'Alternance — Ingénieur commercial IT',years:'Sept 2024 – Présent',pts:['Prospection grands comptes','Diagnostics Infra, IA, Cloud, IoT','3 nouveaux comptes signés']},
+    {school:'Euridis Business School · Nantes',degree:"Bachelor — Chargé d'affaires en Hautes Technologies",years:'Sep 2020 – Août 2021',pts:['Soutenance commerciale','Concours de négociations']},
+  ],
+  profEy:'Profil',profH:"Ce que j'apporte.",
+  expertise:[
+    {label:'Pipeline qualifié',body:"Identification des comptes à fort potentiel, cartographie des décideurs et stratégies outbound ciblées. Un pipeline solide et constamment alimenté."},
+    {label:'Closing complexe',body:"Cycle de vente complet de la qualification au closing. Navigation dans des organisations complexes et alignement C-Level autour d'une décision."},
+    {label:'Communication C-Level',body:"Propositions de valeur calibrées pour DSI, DG et responsables innovation. Chaque narrative est adaptée — jamais de discours générique."},
+    {label:'Traduction tech → business',body:"Cloud, Data, Cybersécurité, IA — transformer des enjeux techniques en propositions de valeur claires pour des décideurs non techniques."},
+    {label:'Leadership & formation',body:"Sales Expert SDR France chez Veeam — en charge de 8 collaborateurs de l'onboarding à la fin de période d'essai. Formation produit et techniques SaaS."},
+  ],
+  recs:[
+    {init:'BG',bg:'rgba(13,30,79,.09)',tc:'#0D1E4F',q:"« Son expertise du terrain, sa pédagogie et sa capacité à élever ceux qui l'entourent sont rares. Chaque échange transforme la façon d'aborder la vente. »",nm:'Bilel Gharbi',rl:'Business Development · Worldline'},
+    {init:'AA',bg:'rgba(16,185,129,.1)',tc:'#059669',q:"« Sa détermination et sa maîtrise professionnelle font de lui un atout précieux dans n'importe quel environnement. »",nm:'Anghel Ambra',rl:'Inside Sales · Strategic Accounts'},
+    {init:'TB',bg:'rgba(245,158,11,.1)',tc:'#D97706',q:"« Jean-Marie m'a transmis des fondamentaux en vente que j'utilise encore aujourd'hui. Son état d'esprit conquérant fait de lui un profil indispensable. »",nm:'Tiberiu Bucur',rl:'Business Development · Alpega'},
+  ],
+  ctEy:'Contact',ctH:'Et si nous réalisions<br><em>cela ensemble ?</em>',ctSub:'Disponible pour toute opportunité. Réponse rapide garantie.',ctAv:'Disponible · réponse sous 24h',
+  ftRight:'Account Executive IT · SaaS · Cloud · Data · Cybersécurité<br>© 2025',
+},
+en:{
+  navLinks:['Results','Experience','Education','Profile'],navCta:'Contact',
+  hTitle:'I turn complex<br>sales cycles into<br><em>signed deals.</em>',
+  hSub:'5 years in IT sales. Concrete results in startup / scale-up environments and major enterprise accounts.',
+  hCta:'Your next top hire →',hKl:['Largest deal','Worldwide Veeam','IT Sales'],
+  resEy:'Top 4 signed deals',resH:'Numbers,<br>not promises.',
+  dealOpen:'+ See details',dealClose:'– Hide',
+  deals:[
+    {from:'Veeam',client:'Paprec France',amount:'400K€',badge:'Large account',
+     logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/PAPREC_Logotype_V_RGB.svg/langfr-1920px-PAPREC_Logotype_V_RGB.svg.png',
+     detail:['7-month sales cycle','Full cycle ownership','Partner coordination','SaaS backup & disaster recovery solution','Amount in ARR']},
+    {from:'Veeam',client:'EDF France',amount:'290K€',badge:'Large account',
+     logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/%C3%89lectricit%C3%A9_de_France_logo.svg/langfr-3840px-%C3%89lectricit%C3%A9_de_France_logo.svg.png',
+     detail:['10-month sales cycle','Full cycle ownership','Partner coordination','SaaS backup solution','Amount in ARR']},
+    {from:'Atos',client:'Airbus',amount:'260K€',badge:'Large account',
+     logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Airbus_Logo_2017.svg/langfr-3840px-Airbus_Logo_2017.svg.png',
+     detail:['4-month sales cycle','Team-based activity','Service Desk contract renewal','4-year contract']},
+    {from:'Atos',client:'CLS Toulouse',amount:'150K€',badge:'Mid-market',clsLogo:true,
+     detail:['3-month sales cycle','Full cycle ownership','Partner coordination','Cloud & AI solutions + Maintenance','ARR']},
+  ],
+  passEy:'Beyond the deals',passH:'What drives me.',
+  passCards:['Football — PSG','Literature','Self-development','Theatre','Roland Garros'],
+  expEy:'Experience',expH:'A performance-driven career.',expSu:'From prospecting to enterprise closing — a fully mastered sales cycle, end to end.',
+  xp:[
+    {period:'June 2022 – Aug 2024',role:'Account Executive',co:'Veeam Software · Île-de-France',tags:['121% achiev.','Territory Leader','Top 50 Worldwide'],toggle:'+ See details',close:'– Hide',pts:['Territory Leader Île-de-France — full sales cycle, direct & via partners','Decision-maker mapping, strategic prospecting and enterprise closing','Sales Expert: trained 8 Inside Sales France team members']},
+    {period:'Jan – June 2022',role:'Inside Sales',co:'Veeam Software · Bucharest',tags:['140% achiev.','France & Africa FS'],toggle:'+ See details',close:'– Hide',pts:['140% achievement — France & Africa French Speaker markets','Opportunity qualification: data resilience and continuity']},
+    {period:'Sept 2024 – Present',role:'Sales Engineer · Apprenticeship',co:'Sopra Steria / Atos · Toulouse',tags:['Cloud · Data · Cyber','Enterprise accounts'],toggle:'+ See details',close:'– Hide',pts:['Prospecting and opportunity management (Airbus, CLS)','Business diagnostics: Infra, AI, Cloud, IoT','3 new accounts signed in the first year']},
+  ],
+  eduEy:'Education',eduH:'Strong foundations,<br>long-term vision.',
+  edu:[
+    {school:'TBS Education · Toulouse',degree:"Master's — International Business Development Manager",years:'Sep 2024 – Sep 2026',pts:['International commercial strategy','Economic performance management','Complex project management']},
+    {school:'Sopra Steria / Atos · Toulouse',degree:'Apprenticeship — IT Sales Engineer',years:'Sept 2024 – Present',pts:['Enterprise account prospecting','Diagnostics: Infra, AI, Cloud, IoT','3 new accounts signed']},
+    {school:'Euridis Business School · Nantes',degree:"Bachelor's — High Technology Business Development",years:'Sep 2020 – Aug 2021',pts:['Commercial pitch','Negotiation competitions']},
+  ],
+  profEy:'Profile',profH:'What I bring.',
+  expertise:[
+    {label:'Qualified pipeline',body:"Identifying high-potential accounts, mapping decision-makers and deploying targeted outbound strategies. A solid, consistently fed pipeline."},
+    {label:'Complex deal closing',body:"Full sales cycle mastery from qualification to closing. Navigating complex organizations and aligning C-Level stakeholders around a decision."},
+    {label:'C-Level communication',body:"Value propositions calibrated for CIOs, CEOs and innovation leaders. Every narrative is tailored — no generic pitch, ever."},
+    {label:'Tech → business value',body:"Cloud, Data, Cybersecurity, AI — turning complex technical challenges into clear value propositions for non-technical decision-makers."},
+    {label:'Leadership & training',body:"Sales Expert SDR France at Veeam — responsible for 8 team members from onboarding to end of probation. Product training and SaaS sales techniques."},
+  ],
+  recs:[
+    {init:'BG',bg:'rgba(13,30,79,.09)',tc:'#0D1E4F',q:'"His field expertise, pedagogy and ability to elevate those around him are truly rare. Every interaction transforms the way you approach sales."',nm:'Bilel Gharbi',rl:'Business Development · Worldline'},
+    {init:'AA',bg:'rgba(16,185,129,.1)',tc:'#059669',q:'"His determination and professional mastery make him a valuable asset in any environment. I recommend him without hesitation."',nm:'Anghel Ambra',rl:'Inside Sales · Strategic Accounts'},
+    {init:'TB',bg:'rgba(245,158,11,.1)',tc:'#D97706',q:'"Jean-Marie passed on sales fundamentals I still use today. His winning mindset makes him an essential profile for any ambitious team."',nm:'Tiberiu Bucur',rl:'Business Development · Alpega'},
+  ],
+  ctEy:'Contact',ctH:'What if we built<br><em>this together?</em>',ctSub:'Available for any opportunity. Fast response guaranteed.',ctAv:'Available · reply within 24h',
+  ftRight:'B2B IT Sales Engineer · SaaS · Cloud · Data · Cybersecurity<br>© 2025',
+}};
+
+let lg='fr',firstRender=true;
+
+function render(){
+  const d=T[lg];
+  d.navLinks.forEach((l,i)=>{const el=document.getElementById('nl-'+i);if(el)el.textContent=l});
+  document.getElementById('nl-cta').textContent=d.navCta;
+  document.getElementById('hero-title').innerHTML=d.hTitle;
+  document.getElementById('hero-sub').textContent=d.hSub;
+  document.getElementById('hero-cta').textContent=d.hCta;
+  d.hKl.forEach((l,i)=>{const el=document.getElementById('hkl-'+i);if(el)el.textContent=l});
+  document.getElementById('res-ey').textContent=d.resEy;
+  document.getElementById('res-h').innerHTML=d.resH;
+
+  document.getElementById('deals-grid').innerHTML=d.deals.map(x=>{
+    let logoHtml='';
+    if(x.clsLogo){
+      logoHtml=`<div class="deal-logo-cls"><img src="https://th.bing.com/th/id/R.5baf28533db8120e79f80206ca9446f1?rik=JS%2bQ4uNo6g59QQ&riu=http%3a%2f%2fwww.ourspolaire.org%2fimages%2f2008_logo_cls_haute_resolution-600x492.png" alt="CLS" style="height:22px;max-width:66px;object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="deal-logo-cls-txt" style="display:none">CLS</span></div>`;
+    }else if(x.logo){
+      logoHtml=`<img class="deal-logo" src="${x.logo}" alt="${x.client}" onerror="this.style.display='none'">`;
+    }
+    return `<div class="deal">${logoHtml}
+      <div class="deal-from">${x.from}</div>
+      <div class="deal-client">${x.client}</div>
+      <div class="deal-amount">${x.amount}</div>
+      <span class="deal-badge">${x.badge}</span>
+      <button class="deal-toggle" onclick="togDeal(this)" data-open="${d.dealOpen}" data-close="${d.dealClose}">${d.dealOpen}</button>
+      <div class="deal-detail"><div class="deal-detail-inner">${x.detail.map(p=>`<div class="deal-detail-pt">${p}</div>`).join('')}</div></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('pass-ey').textContent=d.passEy;
+  document.getElementById('pass-h').textContent=d.passH;
+  const cardsHtml=PASS_CARDS.map((c,i)=>`
+    <div class="pass-card">
+      <img src="${c.src}" alt="${d.passCards[i]}" loading="lazy"
+        style="object-fit:${c.fit};padding:${c.pad};background:${c.bg}">
+      <div class="pass-card-lbl">${d.passCards[i]}</div>
+    </div>`).join('');
+  document.getElementById('pass-track').innerHTML=cardsHtml+cardsHtml;
+
+  document.getElementById('exp-ey').textContent=d.expEy;
+  document.getElementById('exp-h').textContent=d.expH;
+  document.getElementById('exp-su').textContent=d.expSu;
+  document.getElementById('xp-list').innerHTML=d.xp.map((x,i)=>`
+    <div class="card xp-card fade">
+      <div class="xp-logo-col"><div class="xp-logos-row">${LOGO_XP[i]}</div><div class="xp-period">${x.period}</div></div>
+      <div>
+        <div class="xp-role">${x.role}</div>
+        <div class="xp-co">${x.co}</div>
+        <div class="xp-tags">${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        <button class="xp-toggle" onclick="togXp(this)" data-open="${x.toggle}" data-close="${x.close}">${x.toggle}</button>
+        <div class="xp-pts">${x.pts.map(p=>`<div class="xp-pt">${p}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('edu-ey').textContent=d.eduEy;
+  document.getElementById('edu-h').innerHTML=d.eduH;
+  document.getElementById('edu-grid').innerHTML=d.edu.map((e,i)=>`
+    <div class="card edu-c fade">
+      <div class="edu-logo-area">${LOGO_EDU[i]}</div>
+      <div class="edu-school">${e.school}</div>
+      <div class="edu-degree">${e.degree}</div>
+      <div class="edu-years">${e.years}</div>
+      <div class="edu-pts">${e.pts.map(p=>`<div class="edu-pt">${p}</div>`).join('')}</div>
+    </div>`).join('');
+
+  document.getElementById('prof-ey').textContent=d.profEy;
+  document.getElementById('prof-h').textContent=d.profH;
+  document.getElementById('expertise-box').innerHTML=`<div class="val-box">${d.expertise.map((e,i)=>`
+    <div class="vi"><button class="vb" onclick="togV(this)"><span><span class="vn">0${i+1}</span>${e.label}</span><span class="varr">▼</span></button>
+    <div class="vbody">${e.body}</div></div>`).join('')}</div>`;
+  document.getElementById('recs-container').innerHTML=d.recs.map(r=>`
+    <div class="card rec-c">
+      <div class="rec-av" style="background:${r.bg};color:${r.tc}">${r.init}</div>
+      <p class="rec-q">${r.q}</p>
+      <div class="rec-nm">${r.nm}</div><div class="rec-rl">${r.rl}</div>
+    </div>`).join('');
+
+  document.getElementById('ct-ey').textContent=d.ctEy;
+  document.getElementById('ct-h').innerHTML=d.ctH;
+  document.getElementById('ct-sub').textContent=d.ctSub;
+  document.getElementById('ct-av').textContent=d.ctAv;
+  document.getElementById('ft-right').innerHTML=d.ftRight;
+  document.getElementById('lb-fr').classList.toggle('on',lg==='fr');
+  document.getElementById('lb-en').classList.toggle('on',lg==='en');
+  document.querySelectorAll('.fade').forEach(el=>{
+    if(!firstRender){const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('in');return}}
+    if(!el.classList.contains('in'))obs.observe(el);
+  });
+  firstRender=false;
+}
+function setLang(l){lg=l;render()}
+render();
+</script>
+</body>
+</html>
